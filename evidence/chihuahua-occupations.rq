@@ -1,0 +1,10 @@
+# Nacidos en la ciudad de Chihuahua (no todo el estado).
+# Verificar entidad geográfica y etiquetas antes de interpretar.
+SELECT ?occupation ?occupationLabel ?gender ?genderLabel (COUNT(DISTINCT ?person) AS ?items) (COUNT(DISTINCT ?article) AS ?articles) WHERE {
+ VALUES ?occupation { wd:Q937857 wd:Q901 }
+ ?place rdfs:label "Chihuahua"@es; wdt:P31/wdt:P279* wd:Q515; wdt:P17 wd:Q96.
+ ?person wdt:P31 wd:Q5; wdt:P19 ?place; wdt:P106 ?occupation.
+ OPTIONAL { ?person wdt:P21 ?gender. }
+ OPTIONAL { ?article schema:about ?person; schema:isPartOf <https://es.wikipedia.org/>. }
+ SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". }
+} GROUP BY ?occupation ?occupationLabel ?gender ?genderLabel
